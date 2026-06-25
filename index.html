@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <header>
+            <h1>Guía Técnica LAN: Del Caos de las Colisiones a la Eficiencia del Full-Duplex</h1>
+
+            <nav>
+                <ul>
+                    <li><a href="#evolucion">1. Evolución</a></li>
+                    <li><a href="#congestion">2. Congestión</a></li>
+                    <li><a href="#csma">3. CSMA/CD</a></li>
+                    <li><a href="#fisica">4. Física</a></li>
+                    <li><a href="#latencia">5. Latencia</a></li>
+                    <li><a href="#fullduplex">6. Full-Duplex</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <p>¡Hola, entusiastas del networking! Hoy nos sumergiremos en los fundamentos que transformaron las redes de
+                área local (LAN). Tomando como base los conceptos oficiales de Cisco (Módulo 4.1), analizaremos cómo
+                evolucionamos de los entornos compartidos e ineficientes a las autopistas digitales de alta velocidad
+                controladas por la conmutación. ¡Vamos a entender cómo viajan realmente los datos bit a bit!</p>
+
+            <section id="evolucion">
+                <h2> 1. La Evolución de la Infraestructura LAN: Capa 1 vs. Capa 2 y 3</h2>
+
+                <h3>Capa 1 (Física): El Hub</h3>
+                <p>En los inicios de Ethernet, los diseñadores dependían de cables finos o gruesos y, posteriormente, de
+                    los hubs o concentradores. Un hub es un dispositivo de Capa 1 que actúa como un repetidor
+                    multipuerto: recibe una señal eléctrica, la amplifica y la replica indiscriminadamente por todos sus
+                    puertos (excepto por el que la envió). El hub no toma decisiones porque no entiende de direcciones;
+                    simplemente expande el medio físico. Esto convertía a Ethernet en una tecnología puramente
+                    compartida, donde todos los usuarios competían por el mismo ancho de banda.</p>
+
+                <h3>Capa 2 (Enlace de Datos): Puentes y Switches</h3>
+                <p>La inteligencia llegó con la Capa 2 y los puentes (bridges). Al ser capaces de leer las direcciones
+                    MAC de los encabezados de las tramas, los puentes construyen una tabla de puenteo para decidir si
+                    envían o bloquean el tráfico, dividiendo la red en dominios de colisión más pequeños.</p>
+                <p>Hoy en día, el rey de la Capa 2 es el <strong>switch</strong>, también llamado puente multipuerto. El
+                    switch aprende las direcciones MAC asociadas a cada uno de sus puertos y crea circuitos virtuales
+                    dedicado entre los dispositivos que se comunican. Esto introduce la microsegmentación: cada puerto
+                    se convierte en un carril exclusivo y libre de colisiones.</p>
+
+                <h3>Capa 3 (Red): El Router</h3>
+                <p>Para regular el tráfico global, frenar las transmisiones masivas (broadcasts) y conectar redes
+                    distintas de forma inteligente (analizando direcciones de red), entra en juego el
+                    <strong>router</strong> en la Capa 3, seleccionando siempre la mejor ruta para los paquetes de
+                    datos.</p>
+            </section>
+
+            <section id="congestion">
+                <h2> 2. ¿Por qué se congestionan las redes actuales?</h2>
+                <p>Las LAN tradicionales sufren por culpa de varios factores modernos que saturan el ancho de banda:</p>
+                <ul>
+                    <li><strong>Entornos multitarea:</strong> Sistemas operativos como Windows, Linux o Mac realizan
+                        transacciones de red simultáneas.</li>
+                    <li><strong>Aplicaciones exigentes:</strong> El uso intensivo de la World Wide Web y archivos
+                        multimedia.</li>
+                    <li><strong>Modelos Cliente/Servidor:</strong> Al centralizar la información por costo-beneficio,
+                        las estaciones de trabajo deben transmitir con mayor frecuencia y por periodos prolongados hacia
+                        el servidor.</li>
+                </ul>
+            </section>
+
+            <section id="csma">
+                <h2> 3. Redes Half-Duplex y el Protocolo CSMA/CD</h2>
+                <p>Originalmente, las redes Ethernet operaban en modo Half-Duplex, lo que significa que un dispositivo
+                    puede transmitir o recibir, pero no ambas cosas a la vez. Para regular esto, se utiliza el protocolo
+                    CSMA/CD (Acceso Múltiple con Detección de Portadora y Detección de Colisiones).</p>
+
+                <p>¿Cómo funciona cuando dos equipos transmiten al mismo tiempo?</p>
+                <ol>
+                    <li>Se produce una colisión de señales.</li>
+                    <li>El primer host en detectar la colisión envía una señal de atascamiento (jamming signal) para
+                        alertar a toda la red.</li>
+                    <li>Todos los hosts interrumpen de inmediato sus transmisiones.</li>
+                    <li>Cada dispositivo ejecuta un algoritmo de retroceso (backoff algorithm) que genera un tiempo de
+                        espera aleatorio antes de volver a intentar transmitir.</li>
+                </ol>
+
+                <div class="alert-box">
+                    <strong>Nota importante:</strong> Un exceso de colisiones satura la red y provoca tiempos de
+                    respuesta sumamente lentos.
+                </div>
+            </section>
+
+            <section id="fisica">
+                <h2> 4. La Física de la Red: Tiempo de Bit y de Transmisión</h2>
+                <p>Para los ingenieros de Cisco, el rendimiento de la red se calcula con matemáticas precisas basadas en
+                    el tiempo de bit (el lapso mínimo en que un bit se considera encendido o apagado para que la
+                    electrónica lo reconozca).</p>
+                <p>En una red Ethernet tradicional de 10 Mbps, el tiempo de bit es exactamente de <strong>100
+                        nanosegundos (ns)</strong>. Sabiendo que 1 byte son 8 bits, transmitir un solo byte toma 800 ns.
+                    Veamos cómo impacta el tamaño de la trama:</p>
+                <ul>
+                    <li><strong>Trama mínima (64 bytes):</strong> Es el tamaño mínimo requerido para que CSMA/CD
+                        funcione y detecte colisiones a tiempo. Tarda 51,200 ns (51.2 microsegundos) en transmitirse.
+                    </li>
+                    <li><strong>Trama grande (1000 bytes):</strong> Requiere 800 microsegundos de ocupación del canal.
+                    </li>
+                </ul>
+            </section>
+
+            <section id="latencia">
+                <h2> 5. El Desglose de la Latencia de Red</h2>
+                <p>La latencia es el retraso total desde que la trama sale del origen hasta que llega a su destino. Se
+                    compone de tres elementos críticos:</p>
+                <ul>
+                    <li><strong>Retardo de la NIC:</strong> Lo que tarda la tarjeta de red en procesar e interpretar los
+                        pulsos de voltaje (típicamente 1 microsegundo en 10BASE-T).</li>
+                    <li><strong>Retardo de propagación:</strong> El tiempo físico del viaje de la señal por el cable. En
+                        un cable UTP Categoría 5, es de aproximadamente 0.556 microsegundos por cada 100 metros.</li>
+                    <li><strong>Retardo de dispositivos:</strong> El tiempo que añaden los equipos intermedios (Capas 1,
+                        2 o 3).</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>Dato curioso:</strong> Tres switches bien configurados pueden generar menos latencia que dos
+                    routers, ya que los routers deben realizar análisis complejos de Capa 3 sobre las direcciones IP, lo
+                    cual toma más tiempo de procesamiento.
+                </div>
+            </section>
+
+            <section id="fullduplex">
+                <h2> 6. La Solución Definitiva: Conexiones Full-Duplex</h2>
+                <p>Para erradicar por completo los problemas de los repetidores, la atenuación de la señal y las
+                    colisiones de CSMA/CD, la tecnología evolucionó hacia la transmisión Full-Duplex.</p>
+
+                <p>Esta tecnología requiere tres condiciones:</p>
+                <ul>
+                    <li>Un puerto de switch dedicado para cada nodo.</li>
+                    <li>Un cable que aproveche dos pares de hilos de forma independiente (uno para transmitir [TX] y
+                        otro para recibir [RX]).</li>
+                    <li>Tarjetas NIC con soporte Full-Duplex.</li>
+                </ul>
+
+                <p>Al separar físicamente los caminos de ida y vuelta, se crea una conexión punto a punto 100% libre de
+                    colisiones. Mientras que la Ethernet tradicional compartida suele aprovechar apenas el 50%-60% del
+                    ancho de banda debido a las colisiones, el modo Full-Duplex ofrece el 100% del ancho de banda en
+                    ambas direcciones simultáneamente.</p>
+
+                <div class="highlight-box">
+                    ¡Esto significa que una conexión de 10 Mbps Full-Duplex proporciona una tasa de transferencia
+                    potencial de 20 Mbps (10 Mbps en TX y 10 Mbps en RX)!
+                </div>
+            </section>
+
+            <section>
+                <h2> Conclusión</h2>
+                <p>El diseño de redes modernas es una danza entre controlar la latencia, mitigar los broadcasts de Capa
+                    2 y aprovechar al máximo la microsegmentación de los switches y la inteligencia de los routers.
+                    Conocer estas bases físicas y lógicas es lo que separa a un usuario común de un verdadero
+                    Administrador de Redes certificado por Cisco.</p>
+                <p><em>¿Qué te ha parecido este desglose técnico? ¿Conocías el impacto exacto en nanosegundos de tus
+                        tramas de datos? ¡Déjanos tus comentarios e inquietudes tecnológicas aquí abajo!</em></p>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Guía Técnica LAN. Diseño minimalista.</p>
+        </footer>
+
+    </div>
+
+</html>

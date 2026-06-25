@@ -1,0 +1,138 @@
+:root {
+    --text-color: #334155;
+    --bg-body: #f1f5f9;
+    --bg-container: #ffffff;
+    --cisco-blue: #0284c7;
+    --border-color: #e2e8f0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.7;
+    color: var(--text-color);
+    background-color: var(--bg-body);
+    margin: 0;
+    padding: 20px;
+}
+
+/* Contenedor central tipo artículo */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--bg-container);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Tipografía y encabezados */
+h1,
+h2,
+h3 {
+    color: #0f172a;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+}
+
+h1 {
+    font-size: 2.2rem;
+    line-height: 1.2;
+    border-bottom: 2px solid var(--cisco-blue);
+    padding-bottom: 10px;
+}
+
+h2 {
+    font-size: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+    scroll-margin-top: 20px;
+}
+
+h3 {
+    font-size: 1.2rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+/* Menú de navegación simple */
+nav {
+    background-color: #f8fafc;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 30px;
+    border: 1px solid var(--border-color);
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--cisco-blue);
+    font-weight: 600;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Listas y recuadros de destaque */
+ul,
+ol {
+    margin-bottom: 1.5rem;
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 0.5rem;
+}
+
+.highlight-box {
+    background-color: #f0f9ff;
+    border-left: 4px solid var(--cisco-blue);
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+}
+
+.alert-box {
+    background-color: #fef2f2;
+    border-left: 4px solid #ef4444;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #64748b;
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+}
+
+/* Responsividad para móviles */
+@media (max-width: 600px) {
+    body {
+        padding: 0;
+        /* Quita el margen exterior en móviles */
+    }
+
+    .container {
+        padding: 20px;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+}
